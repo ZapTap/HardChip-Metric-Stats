@@ -1,7 +1,8 @@
 import requests
 from tabulate import tabulate
 
-x = requests.get("https://data.hardchip.io/leaderboards?c="+"JKLatchChallenge"+"&v=3&s=global-leaderboards")
+level = input("Enter level name:")
+x = requests.get("https://data.hardchip.io/leaderboards?c="+level+"&v=3&s=global-leaderboards")
 arr = [[0 for _ in range(4)] for _ in range(4)]
 
 for MetricLeaderboard in [[0, "TickLeaderboard"], [1, "BlockLeaderboard"], [2, "VolumeLeaderboard"], [3, "TransistorLeaderboard"]]:
